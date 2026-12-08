@@ -52,10 +52,6 @@ object T7BlockEntities {
     BlockEntityType.Builder.of(::SealingJarBE, T7Blocks.SEALING_JAR.get()).build(null)
   }
 
-  val WORKBENCH = REGISTRAR.register("arcane_workbench") { ->
-    BlockEntityType.Builder.of(::WorkbenchBE, T7Blocks.ARCANE_WORKBENCH.get()).build(null)
-  }
-
   val MATRIX = REGISTRAR.register("infusion_matrix") { ->
     BlockEntityType.Builder.of(::MatrixBE, T7Blocks.MATRIX.get()).build(null)
   }

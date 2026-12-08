@@ -57,7 +57,6 @@ private fun registerEntityRenderers(event: RegisterRenderers) {
   event.registerBlockEntityRenderer(T7BlockEntities.AURA_NODE.get()) { _ -> AuraNodeBER() }
   event.registerBlockEntityRenderer(T7BlockEntities.CRUCIBLE.get()) { _ -> CrucibleBER() }
   event.registerBlockEntityRenderer(T7BlockEntities.SEALING_JAR.get()) { _ -> SealingJarBER() }
-  event.registerBlockEntityRenderer(T7BlockEntities.WORKBENCH.get()) { _ -> WorkbenchBER() }
   event.registerBlockEntityRenderer(T7BlockEntities.RESEARCH_TABLE.get()) { _ -> ResearchTableBER() }
   event.registerBlockEntityRenderer(T7BlockEntities.MATRIX.get()) { _ -> MatrixBER() }
   event.registerBlockEntityRenderer(T7BlockEntities.PILLAR.get()) { _ -> PillarBER() }
@@ -96,10 +95,6 @@ private fun registerClientExtensions(event: RegisterClientExtensionsEvent) {
     event.registerItem(WandItemExtensions(), wand)
 
   event.registerItem(ArcaneLensItemExtensions(), T7Items.ARCANE_LENS.get())
-  event.registerItem(
-    BEWLRItemExtensionFactory.create(BlockItemBEWLR(WorkbenchBE().withDefaultAnimations())),
-    T7Blocks.ARCANE_WORKBENCH.get().asItem()
-  )
   event.registerItem(BEWLRItemExtensionFactory.create(BlockItemBEWLR(MatrixBE())), T7Blocks.MATRIX.get().asItem())
   event.registerItem(BEWLRItemExtensionFactory.create(BlockItemBEWLR(PillarBE())), T7Blocks.PILLAR.get().asItem())
   event.registerItem(BEWLRItemExtensionFactory.create(BlockItemBEWLR(PedestalBE())), T7Blocks.PEDESTAL.get().asItem())
@@ -215,7 +210,8 @@ private fun registerShaders(event: RegisterShadersEvent) {
 
 private fun registerClientTooltipComponentFactories(event: RegisterClientTooltipComponentFactoriesEvent) {
   event.register(
-    AspectTooltipComponent::class.java, ::AspectClientTooltipComponent
+    AspectTooltipComponent::class.java,
+    ::AspectClientTooltipComponent
   )
 }
 

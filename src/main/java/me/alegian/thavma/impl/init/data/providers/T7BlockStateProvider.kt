@@ -21,8 +21,8 @@ import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.GREATWOOD_PLANKS
 import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.GREATWOOD_SAPLING
 import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.GREATWOOD_SLAB
 import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.GREATWOOD_STAIRS
-import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.HUNGRY_CHEST
 import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.HOLE
+import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.HUNGRY_CHEST
 import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.INFUSED_DEEPSLATES
 import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.INFUSED_STONES
 import me.alegian.thavma.impl.init.registries.deferred.T7Blocks.ITEM_HATCH
@@ -42,16 +42,24 @@ import net.minecraft.client.renderer.RenderType
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.PackOutput
 import net.minecraft.resources.ResourceLocation
-import net.minecraft.world.level.block.*
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.LeavesBlock
+import net.minecraft.world.level.block.RotatedPillarBlock
+import net.minecraft.world.level.block.SaplingBlock
+import net.minecraft.world.level.block.SlabBlock
+import net.minecraft.world.level.block.StairBlock
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 import net.neoforged.neoforge.client.model.generators.ModelFile
 import net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile
 import net.neoforged.neoforge.common.data.ExistingFileHelper
 
-class T7BlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper) : BlockStateProvider(output, Thavma.MODID, exFileHelper) {
+class T7BlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper) :
+  BlockStateProvider(output, Thavma.MODID, exFileHelper) {
   override fun registerStatesAndModels() {
     simpleBlockWithItem(
-      CRUCIBLE.get(), models().getBuilder(CRUCIBLE.id.path)
+      CRUCIBLE.get(),
+      models()
+        .getBuilder(CRUCIBLE.id.path)
         .parent(UncheckedModelFile("block/cauldron"))
         .texture("particle", rl("block/crucible_side"))
         .texture("top", rl("block/crucible_top"))
@@ -64,7 +72,8 @@ class T7BlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper)
     )
 
     simpleBlockWithItem(
-      ITEM_HATCH.get(), models()
+      ITEM_HATCH.get(),
+      models()
         .withExistingParent(ITEM_HATCH.id.path, mcLoc("block/iron_trapdoor_top"))
         .renderType(RenderType.cutout().name)
         .texture("texture", key(ITEM_HATCH.get()).withPrefix("block/"))
@@ -96,7 +105,6 @@ class T7BlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper)
     simpleBlockWithItem(CRACKED_ELEMENTAL_STONE.get())
     simpleBlockWithItem(ELEMENTAL_STONE_BRICKS.get())
 
-    blockEntity1x1x1(ARCANE_WORKBENCH.get())
     blockEntity1x1x1(MATRIX.get())
     blockEntity1x1x1(PEDESTAL.get())
     blockEntity1x1x1(HUNGRY_CHEST.get(), blockTexture(GREATWOOD_PLANKS.get()))
@@ -105,6 +113,9 @@ class T7BlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper)
     sealingJar(T7Blocks.SEALING_JAR.get())
     horizontalBlockWithItem(TABLE.get(), models().getExistingFile(key(TABLE.get())))
     horizontalBlockWithItem(RESEARCH_TABLE.get(), models().getExistingFile(key(RESEARCH_TABLE.get())))
+
+    simpleBlock(ARCANE_WORKBENCH.get(), models().getExistingFile(key(ARCANE_WORKBENCH.get())))
+    simpleBlockItem(ARCANE_WORKBENCH.get(), models().getExistingFile(key(ARCANE_WORKBENCH.get())))
 
     simpleBlock(HOLE.get(), models().getBuilder(HOLE.id.path).parent(UncheckedModelFile("block/air")))
     itemModels().getBuilder(HOLE.id.path)
@@ -153,7 +164,8 @@ class T7BlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper)
   }
 
   private fun cubeAllEmissiveOverlayWithItem(baseBlock: Block, block: Block, overlayLoc: ResourceLocation) {
-    val blockModel = models().withExistingParent(name(block), rl("block/cube_all_emissive_overlay"))
+    val blockModel = models()
+      .withExistingParent(name(block), rl("block/cube_all_emissive_overlay"))
       .texture("layer0", blockTexture(baseBlock))
       .texture("layer1", overlayLoc)
     simpleBlockWithItem(block, blockModel)
@@ -189,8 +201,16 @@ class T7BlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper)
   }
 
   fun blockEntity1x2x1(block: Block) {
-    this.simpleBlockWithItem(block, this.models().getBuilder(this.name(block)).texture("particle", this.blockTexture(block)))
-    this.itemModels().withExistingParent(this.name(block), "item/template_bed").texture("particle", this.blockTexture(block))
+    this.simpleBlockWithItem(
+      block,
+      this.models().getBuilder(this.name(block)).texture("particle", this.blockTexture(block))
+    )
+    this
+      .itemModels()
+      .withExistingParent(
+        this.name(block),
+        "item/template_bed"
+      ).texture("particle", this.blockTexture(block))
   }
 
   fun horizontalBlockWithItem(block: Block, model: ModelFile) {
@@ -198,11 +218,7 @@ class T7BlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper)
     simpleBlockItem(block, model)
   }
 
-  private fun key(block: Block): ResourceLocation {
-    return BuiltInRegistries.BLOCK.getKey(block)
-  }
+  private fun key(block: Block): ResourceLocation = BuiltInRegistries.BLOCK.getKey(block)
 
-  private fun name(block: Block): String {
-    return this.key(block).path
-  }
+  private fun name(block: Block): String = this.key(block).path
 }

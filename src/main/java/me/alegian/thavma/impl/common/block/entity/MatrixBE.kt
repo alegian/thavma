@@ -36,11 +36,7 @@ import net.minecraft.world.level.block.Block.UPDATE_CLIENTS
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING
 import software.bernie.geckolib.animatable.GeoBlockEntity
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable
 import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar
-import software.bernie.geckolib.animation.AnimationController
-import software.bernie.geckolib.animation.PlayState
-import software.bernie.geckolib.animation.RawAnimation
 import software.bernie.geckolib.util.GeckoLibUtil
 import kotlin.jvm.optionals.getOrNull
 
@@ -54,28 +50,10 @@ class MatrixBE(
   val hasRing: Boolean = false
 ) : DataComponentBE(T7BlockEntities.MATRIX.get(), pos, blockState), GeoBlockEntity {
   private val cache = GeckoLibUtil.createInstanceCache(this)
-  private val ANIM_CONTROLLER = AnimationController(
-    this, "cycle", 20
-  ) { _ -> PlayState.CONTINUE }
-    .triggerableAnim("closed", RawAnimation.begin().thenLoop("closed"))
-    .triggerableAnim("open", RawAnimation.begin().thenLoop("open"))
-    .triggerableAnim("spin_closed", RawAnimation.begin().thenLoop("spin_closed"))
-    .triggerableAnim("spin_closed_fast", RawAnimation.begin().thenLoop("spin_closed_fast"))
-    .triggerableAnim("spin_open", RawAnimation.begin().thenLoop("spin_open"))
   val drainPos = blockPos.center.add(0.0, 0.5, 0.0) // where the flying aspects go to visually
 
   init {
-    SingletonGeoAnimatable.registerSyncedAnimatable(this)
     set(INFUSION_STATE, InfusionState())
-  }
-
-  override fun onLoad() {
-    super.onLoad()
-    val state = get(INFUSION_STATE) ?: return
-    if (state.isOpen)
-      triggerAnim("cycle", "open")
-    else if (state.active)
-      triggerAnim("cycle", "spin_closed")
   }
 
   private fun extractFromSource(aspect: Aspect, source: IAspectContainer, infusionState: InfusionState): AspectStack? {
@@ -142,7 +120,6 @@ class MatrixBE(
   }
 
   override fun registerControllers(controllers: ControllerRegistrar) {
-    controllers.add(ANIM_CONTROLLER)
   }
 
   override fun getAnimatableInstanceCache() = cache
@@ -164,10 +141,8 @@ class MatrixBE(
     if (level?.isClientSide ?: true) return
 
     if (requiredPillars().any { level?.getBlockState(it.blockPos) !== it.blockState }) {
-      triggerAnim("cycle", "closed")
       update(INFUSION_STATE) { it.copy(active = false, isOpen = false) }
     } else {
-      triggerAnim("cycle", "spin_closed")
       update(INFUSION_STATE) { it.copy(active = true) }
     }
   }
@@ -175,7 +150,6 @@ class MatrixBE(
   fun open() {
     if (level?.isClientSide ?: true) return
 
-    triggerAnim("cycle", "open")
     update(INFUSION_STATE) { it.copy(isOpen = true) }
   }
 
@@ -191,7 +165,6 @@ class MatrixBE(
       )
     }
 
-    triggerAnim("cycle", "spin_closed")
     return true
   }
 

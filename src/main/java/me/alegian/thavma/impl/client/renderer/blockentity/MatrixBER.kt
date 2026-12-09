@@ -2,7 +2,6 @@ package me.alegian.thavma.impl.client.renderer.blockentity
 
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
-import me.alegian.thavma.impl.client.renderer.geo.layer.EmissiveGeoLayer
 import me.alegian.thavma.impl.client.renderer.geo.layer.ItemRenderLayer
 import me.alegian.thavma.impl.client.renderer.renderFlyingAspects
 import me.alegian.thavma.impl.client.util.translate
@@ -24,7 +23,7 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer
 
 class MatrixBER : GeoBlockRenderer<MatrixBE>(DefaultedBlockGeoModel(rl("infusion_matrix"))) {
   init {
-    addRenderLayer(EmissiveGeoLayer(this))
+    addRenderLayer(MatrixTextureRenderLayer(this))
     addRenderLayer(ItemRenderLayer(this, 0.375f))
     addRenderLayer(FlyingAspectsRenderLayer(this))
   }
@@ -34,6 +33,19 @@ class MatrixBER : GeoBlockRenderer<MatrixBE>(DefaultedBlockGeoModel(rl("infusion
   override fun renderRecursively(poseStack: PoseStack, animatable: MatrixBE, bone: GeoBone, renderType: RenderType, bufferSource: MultiBufferSource, buffer: VertexConsumer, isReRender: Boolean, partialTick: Float, packedLight: Int, packedOverlay: Int, colour: Int) {
     if (bone.name == "bone" && !animatable.hasRing) return
     super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour)
+  }
+}
+
+
+private class MatrixTextureRenderLayer(renderer: MatrixBER) : GeoRenderLayer<MatrixBE>(renderer) {
+  private val texture = rl("textures/block/infusion_matrix_primals.png")
+
+  override fun render(poseStack: PoseStack, be: MatrixBE, bakedModel: BakedGeoModel, renderType: RenderType?, bufferSource: MultiBufferSource, buffer: VertexConsumer?, partialTick: Float, packedLight: Int, packedOverlay: Int) {
+    val layerRenderType = RenderType.entityTranslucent(texture)
+    getRenderer().reRender(
+      bakedModel, poseStack, bufferSource, be, layerRenderType,
+      bufferSource.getBuffer(layerRenderType), partialTick, packedLight, packedOverlay, -1
+    )
   }
 }
 

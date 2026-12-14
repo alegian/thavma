@@ -150,8 +150,10 @@ private class FeatureDefinition(
   val factory: (Component) -> PageFeature,
 ) {
   fun create(translationId: String): PageFeature {
-    val components = arguments.mapIndexed { index, argument ->
-      Component.translatable("$translationId.arg.$index").withStyle(argument.style)
+    val components = buildList<Component> {
+      arguments.forEachIndexed { index, argument ->
+        add(Component.translatable("$translationId.arg.$index", *toTypedArray()).withStyle(argument.style))
+      }
     }
     return factory(Component.translatable(translationId, *components.toTypedArray()))
   }
@@ -166,6 +168,10 @@ private fun title(text: TextScope.() -> String): FeatureDefinition {
 
 // val underline = Style.EMPTY.withUnderlined(true)
 // paragraph { "Here is some ${"styled text" styled underline}. Only that is styled." }
+// val noUnderline = Style.EMPTY.withUnderlined(false)
+// paragraph { "The whole text ${"except one word" styled noUnderline} is underlined" styled underline }
+// val red = Style.EMPTY.withColor(ChatFormatting.RED)
+// paragraph { "Normal text. ${"Red text with an ${"underlined" styled underline} word." styled red} Normal again." }
 private fun paragraph(text: TextScope.() -> String): FeatureDefinition {
   val scope = TextScope()
   return FeatureDefinition(scope.text().normalize(), scope.arguments, ::ParagraphFeature)

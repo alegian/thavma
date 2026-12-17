@@ -13,6 +13,8 @@ object PageFeatureTypes {
     REGISTRAR.register("paragraph") { -> PageFeatureType<ParagraphFeature>(rl("paragraph"), ParagraphFeature.CODEC) }
   val TITLE = REGISTRAR.register("title") { -> PageFeatureType<TitleFeature>(rl("title"), TitleFeature.CODEC) }
   val FIGURE = REGISTRAR.register("figure") { -> PageFeatureType<FigureFeature>(rl("figure"), FigureFeature.CODEC) }
-  val RECIPE = REGISTRAR.register("recipe") { -> PageFeatureType<RecipeFeature>(rl("recipe"), RecipeFeature.CODEC) }
+  val CRAFTING_RECIPE = REGISTRAR.register("crafting_recipe") { ->
+    PageFeatureType<CraftingRecipeFeature>(rl("crafting_recipe"), CraftingRecipeFeature.CODEC)
+  }
   val BREAK = REGISTRAR.register("break") { -> PageFeatureType(rl("break"), PageBreakFeature.CODEC) }
 }

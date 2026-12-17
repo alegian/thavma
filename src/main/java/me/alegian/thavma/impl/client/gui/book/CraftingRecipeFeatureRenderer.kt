@@ -3,31 +3,20 @@ package me.alegian.thavma.impl.client.gui.book
 import me.alegian.thavma.impl.client.gui.layout.*
 import me.alegian.thavma.impl.client.texture.Texture
 import me.alegian.thavma.impl.client.util.drawCenteredString
-import me.alegian.thavma.impl.common.book.RecipeFeature
+import me.alegian.thavma.impl.common.book.CraftingRecipeFeature
 import me.alegian.thavma.impl.common.recipe.translationId
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.components.Renderable
 import net.minecraft.network.chat.Component
-import net.minecraft.world.item.crafting.CraftingRecipe
 import net.minecraft.world.item.crafting.RecipeType
-import kotlin.jvm.optionals.getOrNull
 
-object RecipeFeatureRenderer : PageFeatureRenderer<RecipeFeature> {
+object CraftingRecipeFeatureRenderer : PageFeatureRenderer<CraftingRecipeFeature> {
   private val GRID = Texture("gui/book/crafting", 96, 96, 96, 96)
   private val RESULT = Texture("gui/book/result", 32, 32, 32, 32)
   private val TITLE = Component.translatable(RecipeType.CRAFTING.translationId)
   private const val GAP = 12
 
-  override fun initPageFeature(screen: EntryScreen, feature: RecipeFeature) {
-    val recipe = Minecraft
-      .getInstance()
-      .level
-      ?.recipeManager
-      ?.byKey(feature.recipeId)
-      ?.getOrNull()
-      ?.value
-    if (recipe !is CraftingRecipe) return // TODO: support other recipe types
-
+  override fun initPageFeature(screen: EntryScreen, feature: CraftingRecipeFeature) {
     Column({
       alignCross = Alignment.CENTER
       size = grow()

@@ -149,6 +149,10 @@
       "text": {
         "translate": "research/entry.thavma.thavma.welcome.feature22"
       }
+    },
+    {
+      "type": "thavma:crafting_recipe",
+      "recipe_id": "thavma:iron_plating"
     }
   ],
   "position": [

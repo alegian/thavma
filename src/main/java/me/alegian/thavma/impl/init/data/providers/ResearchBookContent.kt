@@ -1,6 +1,7 @@
 package me.alegian.thavma.impl.init.data.providers
 
 import me.alegian.thavma.impl.client.texture.Texture
+import me.alegian.thavma.impl.common.book.CraftingRecipeFeature
 import me.alegian.thavma.impl.common.book.FigureFeature
 import me.alegian.thavma.impl.common.book.PageBreakFeature
 import me.alegian.thavma.impl.common.book.PageFeature
@@ -8,10 +9,12 @@ import me.alegian.thavma.impl.common.book.ParagraphFeature
 import me.alegian.thavma.impl.common.book.TitleFeature
 import me.alegian.thavma.impl.common.research.ResearchEntry
 import me.alegian.thavma.impl.init.registries.deferred.ResearchEntries
+import me.alegian.thavma.impl.init.registries.deferred.T7Items
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
 import net.minecraft.resources.ResourceKey
+import net.minecraft.resources.ResourceLocation
 
 internal object ResearchBookContent {
   private val contentByEntry = mapOf(
@@ -54,7 +57,8 @@ internal object ResearchBookContent {
         "Given that they are the first discovery of such tremendous potential impact in the life of the general public in history, the future of golems appears highly uncertain. Strict surveillance implementations are in order before any patent decisions are made. It therefore comes with great disappointment that other institutions will not be given access, leaving Maggiorana’s team the sole amenders until then."
       },
       paragraph { "" },
-      paragraph { "Elements 944, 498-499 (1971)" }
+      paragraph { "Elements 944, 498-499 (1971)" },
+      craftingRecipe(T7Items.IRON_PLATING.id)
     ),
     ResearchEntries.Thavma.THAVMA to listOf(
       paragraph { "Ah, the nostalgia...: D" },
@@ -178,6 +182,8 @@ private fun paragraph(text: TextScope.() -> String): FeatureDefinition {
 }
 
 private fun pageBreak() = FeatureDefinition(null) { PageBreakFeature() }
+
+private fun craftingRecipe(recipeId: ResourceLocation) = FeatureDefinition(null) { CraftingRecipeFeature(recipeId) }
 
 private fun figure(
   image: Texture,

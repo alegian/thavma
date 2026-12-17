@@ -161,6 +161,10 @@
     {
       "type": "thavma:infusion_recipe",
       "recipe_id": "thavma:thavmite_vanguard_boots_infusion"
+    },
+    {
+      "type": "thavma:crucible_recipe",
+      "recipe_id": "thavma:eternal_flame_crucible"
     }
   ],
   "position": [

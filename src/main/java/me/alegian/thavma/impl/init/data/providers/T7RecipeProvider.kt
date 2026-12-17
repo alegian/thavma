@@ -264,7 +264,7 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
         .add(Aspects.LUX.get(), 8)
         .build(),
       Ingredient.of(Items.GLOWSTONE_DUST)
-    ).save(pRecipeOutput)
+    ).save(pRecipeOutput, ETERNAL_FLAME_RECIPE_BASE_ID)
 
     InfusionRecipeBuilder(
       T7Items.THAVMITE_VANGUARD_HELMET,
@@ -471,6 +471,8 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
     val GOGGLES_RECIPE_ID: ResourceLocation = WorkbenchRecipeBuilder.recipeId(GOGGLES_RECIPE_BASE_ID)
     private val VANGUARD_BOOTS_RECIPE_BASE_ID = T7Items.THAVMITE_VANGUARD_BOOTS.id
     val VANGUARD_BOOTS_RECIPE_ID: ResourceLocation = InfusionRecipeBuilder.recipeId(VANGUARD_BOOTS_RECIPE_BASE_ID)
+    private val ETERNAL_FLAME_RECIPE_BASE_ID = T7Blocks.ETERNAL_FLAME.id
+    val ETERNAL_FLAME_RECIPE_ID: ResourceLocation = CrucibleRecipeBuilder.recipeId(ETERNAL_FLAME_RECIPE_BASE_ID)
 
     protected fun RecipeBuilder.unlockedBy(itemLike: ItemLike) =
       unlockedBy(getHasName(itemLike), has(itemLike))

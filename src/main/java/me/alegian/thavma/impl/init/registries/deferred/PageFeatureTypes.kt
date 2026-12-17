@@ -22,5 +22,8 @@ object PageFeatureTypes {
   val INFUSION_RECIPE = REGISTRAR.register("infusion_recipe") { ->
     PageFeatureType<InfusionRecipeFeature>(rl("infusion_recipe"), InfusionRecipeFeature.CODEC)
   }
+  val CRUCIBLE_RECIPE = REGISTRAR.register("crucible_recipe") { ->
+    PageFeatureType<CrucibleRecipeFeature>(rl("crucible_recipe"), CrucibleRecipeFeature.CODEC)
+  }
   val BREAK = REGISTRAR.register("break") { -> PageFeatureType(rl("break"), PageBreakFeature.CODEC) }
 }

@@ -34,7 +34,11 @@ class CrucibleRecipeBuilder(private val result: ItemStack, private val aspects: 
 
     val recipe = CrucibleRecipe(this.aspects, this.catalyst, this.result)
 
-    val t7id = rl(id.path).withSuffix("_crucible")
+    val t7id = recipeId(id)
     output.accept(t7id, recipe, advancement.build(t7id.withPrefix("recipes/")))
+  }
+
+  companion object {
+    fun recipeId(id: ResourceLocation): ResourceLocation = rl(id.path).withSuffix("_crucible")
   }
 }

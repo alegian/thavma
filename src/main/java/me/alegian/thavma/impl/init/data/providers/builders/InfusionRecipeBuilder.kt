@@ -38,7 +38,11 @@ class InfusionRecipeBuilder(private val result: ItemStack, private val base: Ing
 
     val recipe = InfusionRecipe(base, result, ingredients, aspects)
 
-    val t7id = rl(id.path).withSuffix("_infusion")
+    val t7id = recipeId(id)
     output.accept(t7id, recipe, advancement.build(t7id.withPrefix("recipes/")))
+  }
+
+  companion object {
+    fun recipeId(id: ResourceLocation): ResourceLocation = rl(id.path).withSuffix("_infusion")
   }
 }

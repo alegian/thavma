@@ -301,7 +301,7 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
         .add(Aspects.PRAECANTATIO, 16)
         .add(Aspects.TUTAMEN, 32)
         .build(),
-    ).save(pRecipeOutput)
+    ).save(pRecipeOutput, VANGUARD_BOOTS_RECIPE_BASE_ID)
 
     InfusionRecipeBuilder(
       T7Items.DAWN_CHARM,
@@ -469,6 +469,8 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
     val IRON_PLATING_RECIPE_ID: ResourceLocation = T7Items.IRON_PLATING.id
     private val GOGGLES_RECIPE_BASE_ID = T7Items.GOGGLES.id
     val GOGGLES_RECIPE_ID: ResourceLocation = WorkbenchRecipeBuilder.recipeId(GOGGLES_RECIPE_BASE_ID)
+    private val VANGUARD_BOOTS_RECIPE_BASE_ID = T7Items.THAVMITE_VANGUARD_BOOTS.id
+    val VANGUARD_BOOTS_RECIPE_ID: ResourceLocation = InfusionRecipeBuilder.recipeId(VANGUARD_BOOTS_RECIPE_BASE_ID)
 
     protected fun RecipeBuilder.unlockedBy(itemLike: ItemLike) =
       unlockedBy(getHasName(itemLike), has(itemLike))

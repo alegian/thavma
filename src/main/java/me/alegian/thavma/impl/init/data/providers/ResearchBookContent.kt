@@ -3,6 +3,7 @@ package me.alegian.thavma.impl.init.data.providers
 import me.alegian.thavma.impl.client.texture.Texture
 import me.alegian.thavma.impl.common.book.CraftingRecipeFeature
 import me.alegian.thavma.impl.common.book.FigureFeature
+import me.alegian.thavma.impl.common.book.InfusionRecipeFeature
 import me.alegian.thavma.impl.common.book.PageBreakFeature
 import me.alegian.thavma.impl.common.book.PageFeature
 import me.alegian.thavma.impl.common.book.ParagraphFeature
@@ -59,7 +60,8 @@ internal object ResearchBookContent {
       paragraph { "" },
       paragraph { "Elements 944, 498-499 (1971)" },
       craftingRecipe(T7RecipeProvider.IRON_PLATING_RECIPE_ID),
-      workbenchRecipe(T7RecipeProvider.GOGGLES_RECIPE_ID)
+      workbenchRecipe(T7RecipeProvider.GOGGLES_RECIPE_ID),
+      infusionRecipe(T7RecipeProvider.VANGUARD_BOOTS_RECIPE_ID)
     ),
     ResearchEntries.Thavma.THAVMA to listOf(
       paragraph { "Ah, the nostalgia...: D" },
@@ -187,6 +189,8 @@ private fun pageBreak() = FeatureDefinition(null) { PageBreakFeature() }
 private fun craftingRecipe(recipeId: ResourceLocation) = FeatureDefinition(null) { CraftingRecipeFeature(recipeId) }
 
 private fun workbenchRecipe(recipeId: ResourceLocation) = FeatureDefinition(null) { WorkbenchRecipeFeature(recipeId) }
+
+private fun infusionRecipe(recipeId: ResourceLocation) = FeatureDefinition(null) { InfusionRecipeFeature(recipeId) }
 
 private fun figure(
   image: Texture,

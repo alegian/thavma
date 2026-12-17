@@ -157,6 +157,10 @@
     {
       "type": "thavma:workbench_recipe",
       "recipe_id": "thavma:goggles_arcane_workbench"
+    },
+    {
+      "type": "thavma:infusion_recipe",
+      "recipe_id": "thavma:thavmite_vanguard_boots_infusion"
     }
   ],
   "position": [

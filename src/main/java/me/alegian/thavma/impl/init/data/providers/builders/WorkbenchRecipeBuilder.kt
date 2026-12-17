@@ -37,11 +37,13 @@ class WorkbenchRecipeBuilder private constructor(result: ItemLike, count: Int) :
       aspects
     )
 
-    val t7id = rl(id.path).withSuffix("_arcane_workbench")
+    val t7id = recipeId(id)
     recipeOutput.accept(t7id, recipe, advancementBuilder.build(t7id.withPrefix("recipes/")))
   }
 
   companion object {
+    fun recipeId(id: ResourceLocation): ResourceLocation = rl(id.path).withSuffix("_arcane_workbench")
+
     fun shaped(result: ItemLike, count: Int): WorkbenchRecipeBuilder {
       return WorkbenchRecipeBuilder(result, count)
     }

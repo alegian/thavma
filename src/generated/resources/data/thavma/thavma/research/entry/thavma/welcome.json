@@ -153,6 +153,10 @@
     {
       "type": "thavma:crafting_recipe",
       "recipe_id": "thavma:iron_plating"
+    },
+    {
+      "type": "thavma:workbench_recipe",
+      "recipe_id": "thavma:goggles_arcane_workbench"
     }
   ],
   "position": [

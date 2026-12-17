@@ -16,6 +16,7 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.PackOutput
 import net.minecraft.data.recipes.*
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
@@ -43,7 +44,7 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
     stairs(pRecipeOutput, T7Blocks.GREATWOOD_STAIRS.get(), T7Blocks.GREATWOOD_PLANKS.get())
     stairs(pRecipeOutput, T7Blocks.ELEMENTAL_STONE_STAIRS.get(), T7Blocks.ELEMENTAL_STONE.get())
 
-    wandPlatingCrafting(pRecipeOutput, T7Items.IRON_PLATING.get(), Items.IRON_INGOT, Items.IRON_NUGGET)
+    wandPlatingCrafting(pRecipeOutput, T7Items.IRON_PLATING.get(), Items.IRON_INGOT, Items.IRON_NUGGET, IRON_PLATING_RECIPE_ID)
     wandPlatingWorkbench(pRecipeOutput, T7Items.GOLD_PLATING.get(), Items.GOLD_INGOT, Items.GOLD_NUGGET, AspectMap.ofPrimals(8))
     wandPlatingWorkbench(pRecipeOutput, T7Items.ORICHALCUM_PLATING.get(), T7Items.ORICHALCUM_INGOT, T7Items.ORICHALCUM_NUGGET, AspectMap.ofPrimals(4))
     wandPlatingInfusion(pRecipeOutput, T7Items.THAVMITE_PLATING.get(), T7Items.THAVMITE_INGOT, T7Items.THAVMITE_NUGGET, AspectMap.builder().add(Aspects.PRAECANTATIO, 16).build())
@@ -196,7 +197,7 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
       .pattern("l l")
       .pattern("ogo")
       .unlockedBy(T7Items.ARCANE_LENS.get())
-      .save(pRecipeOutput)
+      .save(pRecipeOutput, GOGGLES_RECIPE_BASE_ID)
 
     WorkbenchRecipeBuilder.shaped(T7Blocks.SEALING_JAR, 1)
       .requireAspects(AspectMap.builder().add(Aspects.AQUA.get(), 4).add(Aspects.AER.get(), 4).build())
@@ -465,6 +466,10 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
   }
 
   companion object {
+    val IRON_PLATING_RECIPE_ID: ResourceLocation = T7Items.IRON_PLATING.id
+    private val GOGGLES_RECIPE_BASE_ID = T7Items.GOGGLES.id
+    val GOGGLES_RECIPE_ID: ResourceLocation = WorkbenchRecipeBuilder.recipeId(GOGGLES_RECIPE_BASE_ID)
+
     protected fun RecipeBuilder.unlockedBy(itemLike: ItemLike) =
       unlockedBy(getHasName(itemLike), has(itemLike))
 
@@ -496,7 +501,7 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
         .save(pRecipeOutput)
     }
 
-    protected fun wandPlatingCrafting(pRecipeOutput: RecipeOutput, plating: ItemLike, ingot: ItemLike, nugget: ItemLike) {
+    protected fun wandPlatingCrafting(pRecipeOutput: RecipeOutput, plating: ItemLike, ingot: ItemLike, nugget: ItemLike, recipeId: ResourceLocation) {
       ShapedRecipeBuilder.shaped(RecipeCategory.MISC, plating)
         .define('i', ingot)
         .define('n', nugget)
@@ -504,7 +509,7 @@ open class T7RecipeProvider(pOutput: PackOutput, pRegistries: CompletableFuture<
         .pattern(" in")
         .group("wand_plating")
         .unlockedBy(ingot)
-        .save(pRecipeOutput)
+        .save(pRecipeOutput, recipeId)
     }
 
     protected fun wandPlatingWorkbench(pRecipeOutput: RecipeOutput, plating: ItemLike, ingot: ItemLike, nugget: ItemLike, aspects: AspectMap) {

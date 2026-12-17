@@ -225,6 +225,7 @@ private fun registerPageFeatureRenderers(event: RegisterPageFeatureRenderersEven
   event.register(PageFeatureTypes.TITLE.get(), TitleFeatureRenderer)
   event.register(PageFeatureTypes.FIGURE.get(), FigureFeatureRenderer)
   event.register(PageFeatureTypes.CRAFTING_RECIPE.get(), CraftingRecipeFeatureRenderer)
+  event.register(PageFeatureTypes.WORKBENCH_RECIPE.get(), WorkbenchRecipeFeatureRenderer)
   event.register(PageFeatureTypes.BREAK.get(), PageBreakFeatureRenderer)
 }
 

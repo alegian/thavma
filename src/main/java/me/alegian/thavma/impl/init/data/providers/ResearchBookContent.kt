@@ -7,9 +7,9 @@ import me.alegian.thavma.impl.common.book.PageBreakFeature
 import me.alegian.thavma.impl.common.book.PageFeature
 import me.alegian.thavma.impl.common.book.ParagraphFeature
 import me.alegian.thavma.impl.common.book.TitleFeature
+import me.alegian.thavma.impl.common.book.WorkbenchRecipeFeature
 import me.alegian.thavma.impl.common.research.ResearchEntry
 import me.alegian.thavma.impl.init.registries.deferred.ResearchEntries
-import me.alegian.thavma.impl.init.registries.deferred.T7Items
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
@@ -58,7 +58,8 @@ internal object ResearchBookContent {
       },
       paragraph { "" },
       paragraph { "Elements 944, 498-499 (1971)" },
-      craftingRecipe(T7Items.IRON_PLATING.id)
+      craftingRecipe(T7RecipeProvider.IRON_PLATING_RECIPE_ID),
+      workbenchRecipe(T7RecipeProvider.GOGGLES_RECIPE_ID)
     ),
     ResearchEntries.Thavma.THAVMA to listOf(
       paragraph { "Ah, the nostalgia...: D" },
@@ -184,6 +185,8 @@ private fun paragraph(text: TextScope.() -> String): FeatureDefinition {
 private fun pageBreak() = FeatureDefinition(null) { PageBreakFeature() }
 
 private fun craftingRecipe(recipeId: ResourceLocation) = FeatureDefinition(null) { CraftingRecipeFeature(recipeId) }
+
+private fun workbenchRecipe(recipeId: ResourceLocation) = FeatureDefinition(null) { WorkbenchRecipeFeature(recipeId) }
 
 private fun figure(
   image: Texture,

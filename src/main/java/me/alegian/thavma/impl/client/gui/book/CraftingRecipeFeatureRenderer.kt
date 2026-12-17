@@ -16,7 +16,7 @@ object CraftingRecipeFeatureRenderer : PageFeatureRenderer<CraftingRecipeFeature
   private val GRID = Texture("gui/book/crafting", 96, 96, 96, 96)
   private val RESULT = Texture("gui/book/result", 32, 32, 32, 32)
   private val TITLE = Component.translatable(RecipeType.CRAFTING.translationId)
-  private const val GAP = 12
+  private const val GAP = 8
   private const val ITEM_SIZE = 16
   private val SLOT_WIDTH = GRID.width / 3
   private val SLOT_HEIGHT = GRID.height / 3

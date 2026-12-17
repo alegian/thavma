@@ -16,5 +16,8 @@ object PageFeatureTypes {
   val CRAFTING_RECIPE = REGISTRAR.register("crafting_recipe") { ->
     PageFeatureType<CraftingRecipeFeature>(rl("crafting_recipe"), CraftingRecipeFeature.CODEC)
   }
+  val WORKBENCH_RECIPE = REGISTRAR.register("workbench_recipe") { ->
+    PageFeatureType<WorkbenchRecipeFeature>(rl("workbench_recipe"), WorkbenchRecipeFeature.CODEC)
+  }
   val BREAK = REGISTRAR.register("break") { -> PageFeatureType(rl("break"), PageBreakFeature.CODEC) }
 }

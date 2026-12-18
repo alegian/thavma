@@ -13,7 +13,7 @@ import net.minecraft.client.gui.components.Renderable
 import net.minecraft.network.chat.Component
 
 object WorkbenchRecipeFeatureRenderer : PageFeatureRenderer<WorkbenchRecipeFeature> {
-  private val GRID = Texture("gui/book/crafting", 96, 96, 96, 96)
+  private val GRID = Texture("gui/book/workbench", 120, 120, 120, 120)
   private val RESULT = Texture("gui/book/result", 32, 32, 32, 32)
   private val TITLE = Component.translatable(T7RecipeTypes.WORKBENCH.get().translationId)
   private const val GAP = 8
@@ -61,8 +61,10 @@ object WorkbenchRecipeFeatureRenderer : PageFeatureRenderer<WorkbenchRecipeFeatu
                 val items = ingredients.getOrNull(y * recipeWidth + x)?.items ?: continue
                 if (items.isEmpty()) continue
                 val stack = items[((ClientHelper.ticks() / 20) % items.size).toInt()]
-                val itemX = x * SLOT_WIDTH + GRID_PADDING_X
-                val itemY = y * SLOT_HEIGHT + GRID_PADDING_Y
+                val isCorner = x != 1 && y != 1
+                val inset = if (isCorner) 12 else 4
+                val itemX = x * SLOT_WIDTH + GRID_PADDING_X + inwardOffset(x, inset)
+                val itemY = y * SLOT_HEIGHT + GRID_PADDING_Y + inwardOffset(y, inset)
                 guiGraphics.renderItem(stack, itemX, itemY)
                 guiGraphics.renderItemDecorations(minecraft.font, stack, itemX, itemY)
               }
@@ -85,6 +87,12 @@ object WorkbenchRecipeFeatureRenderer : PageFeatureRenderer<WorkbenchRecipeFeatu
         }
       }
     }
+  }
+
+  private fun inwardOffset(index: Int, amount: Int) = when (index) {
+    0 -> amount
+    2 -> -amount
+    else -> 0
   }
 
   private fun title() {

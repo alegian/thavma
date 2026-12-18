@@ -9,21 +9,25 @@ import me.alegian.thavma.impl.common.block.entity.MatrixBE
 import me.alegian.thavma.impl.common.infusion.trajectoryLength
 import me.alegian.thavma.impl.common.util.unaryMinus
 import me.alegian.thavma.impl.common.util.use
+import me.alegian.thavma.impl.init.registries.deferred.Aspects
 import me.alegian.thavma.impl.init.registries.deferred.T7DataComponents.INFUSION_STATE
 import me.alegian.thavma.impl.rl
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.world.phys.AABB
+import org.joml.Vector3f
 import software.bernie.geckolib.cache.`object`.BakedGeoModel
 import software.bernie.geckolib.cache.`object`.GeoBone
 import software.bernie.geckolib.model.DefaultedBlockGeoModel
 import software.bernie.geckolib.renderer.GeoBlockRenderer
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer
+import software.bernie.geckolib.util.RenderUtil
 
 class MatrixBER : GeoBlockRenderer<MatrixBE>(DefaultedBlockGeoModel(rl("infusion_matrix"))) {
   init {
     addRenderLayer(MatrixTextureRenderLayer(this))
+    addRenderLayer(MatrixAspectRenderLayer(this))
     addRenderLayer(ItemRenderLayer(this, 0.375f))
     addRenderLayer(FlyingAspectsRenderLayer(this))
   }
@@ -38,14 +42,58 @@ class MatrixBER : GeoBlockRenderer<MatrixBE>(DefaultedBlockGeoModel(rl("infusion
 
 
 private class MatrixTextureRenderLayer(renderer: MatrixBER) : GeoRenderLayer<MatrixBE>(renderer) {
-  private val texture = rl("textures/block/infusion_matrix_primals.png")
+  private val texture = rl("textures/block/infusion_matrix_overlay.png")
 
   override fun render(poseStack: PoseStack, be: MatrixBE, bakedModel: BakedGeoModel, renderType: RenderType?, bufferSource: MultiBufferSource, buffer: VertexConsumer?, partialTick: Float, packedLight: Int, packedOverlay: Int) {
     val layerRenderType = RenderType.entityTranslucent(texture)
     getRenderer().reRender(
       bakedModel, poseStack, bufferSource, be, layerRenderType,
-      bufferSource.getBuffer(layerRenderType), partialTick, packedLight, packedOverlay, -1
+      bufferSource.getBuffer(layerRenderType), partialTick, packedLight, packedOverlay, 0x40FFFFFF
     )
+  }
+}
+
+
+private class MatrixAspectRenderLayer(renderer: MatrixBER) : GeoRenderLayer<MatrixBE>(renderer) {
+  private val texture = rl("textures/aspect/ignis.png")
+
+  override fun renderForBone(poseStack: PoseStack, be: MatrixBE, bone: GeoBone, renderType: RenderType, bufferSource: MultiBufferSource, buffer: VertexConsumer, partialTick: Float, packedLight: Int, packedOverlay: Int) {
+    if (bone.isHidden || bone.cubes.isEmpty()) return
+
+    val aspectBuffer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(texture))
+    val color = Aspects.IGNIS.get().color
+    for (cube in bone.cubes) {
+      poseStack.use {
+        // The per-bone hook already includes all animated parent transforms.
+        RenderUtil.translateToPivotPoint(this, cube)
+        RenderUtil.rotateMatrixAroundCube(this, cube)
+        RenderUtil.translateAwayFromPivotPoint(this, cube)
+
+        val pose = last()
+        for (quad in cube.quads()) {
+          if (quad == null) continue
+
+          val vertices = quad.vertices()
+          val center = Vector3f()
+          for (vertex in vertices) center.add(vertex.position())
+          center.div(4f)
+          val normal = pose.normal().transform(Vector3f(quad.normal())).normalize()
+
+          for ((index, vertex) in vertices.withIndex()) {
+            // Inset the icon to 4/7 of the face, independent of the model's UVs.
+            val position = Vector3f(vertex.position()).sub(center).mul(4f / 7f).add(center)
+              .fma(0.0005f, quad.normal())
+            pose.pose().transformPosition(position)
+            val u = if (index == 0 || index == 3) 1f else 0f
+            val v = if (index < 2) 0f else 1f
+            aspectBuffer.addVertex(
+              position.x, position.y, position.z, color, u, v,
+              packedOverlay, packedLight, normal.x, normal.y, normal.z
+            )
+          }
+        }
+      }
+    }
   }
 }
 
